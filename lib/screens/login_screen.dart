@@ -29,7 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() => _isSubmitting = true);
 
     final authProvider = context.read<AuthProvider>();
@@ -39,19 +39,19 @@ class _LoginScreenState extends State<LoginScreen> {
     );
 
     if (!mounted) return;
-    
+
     setState(() => _isSubmitting = false);
 
     if (errorMessage == null) {
       Navigator.of(context).pushAndRemoveUntil(
         PageRouteBuilder(
           pageBuilder: (context, animation, secondaryAnimation) =>
-              const IntermediaryScreen(),
+          const IntermediaryScreen(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) =>
               FadeTransition(opacity: animation, child: child),
           transitionDuration: const Duration(milliseconds: 600),
         ),
-        (route) => false,
+            (route) => false,
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -79,18 +79,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Center(
-                    child: Container(
-                      width: 80,
-                      height: 80,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF192A3A),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Icon(
-                        Icons.auto_awesome,
-                        color: Color(0xFFF3C279),
-                        size: 40,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: SizedBox(
+                        width: 80,
+                        height: 80,
+                        child: Transform.scale(
+                          scale: 1.08,
+                          child: Image.asset(
+                            'assets/icon/flashMindIcon.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -125,20 +125,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFFE8E4DB), width: 2),
+                        const BorderSide(color: Color(0xFFE8E4DB), width: 2),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFFE8E4DB), width: 2),
+                        const BorderSide(color: Color(0xFFE8E4DB), width: 2),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFF192A3A), width: 2),
+                        const BorderSide(color: Color(0xFF192A3A), width: 2),
                       ),
                       prefixIcon:
-                          const Icon(Icons.email_outlined, color: Colors.black54),
+                      const Icon(Icons.email_outlined, color: Colors.black54),
                     ),
                     validator: (value) {
                       if (value == null ||
@@ -163,20 +163,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFFE8E4DB), width: 2),
+                        const BorderSide(color: Color(0xFFE8E4DB), width: 2),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFFE8E4DB), width: 2),
+                        const BorderSide(color: Color(0xFFE8E4DB), width: 2),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide:
-                            const BorderSide(color: Color(0xFF192A3A), width: 2),
+                        const BorderSide(color: Color(0xFF192A3A), width: 2),
                       ),
                       prefixIcon:
-                          const Icon(Icons.lock_outline, color: Colors.black54),
+                      const Icon(Icons.lock_outline, color: Colors.black54),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _passwordVisible
@@ -187,10 +187,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: _isSubmitting
                             ? null
                             : () {
-                                setState(() {
-                                  _passwordVisible = !_passwordVisible;
-                                });
-                              },
+                          setState(() {
+                            _passwordVisible = !_passwordVisible;
+                          });
+                        },
                       ),
                     ),
                     validator: (value) {
@@ -206,13 +206,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: _isSubmitting
                           ? null
                           : () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const ForgotPasswordScreen(),
-                                ),
-                              );
-                            },
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ForgotPasswordScreen(),
+                          ),
+                        );
+                      },
                       style: TextButton.styleFrom(
                         foregroundColor: const Color(0xFFE87A5D),
                         padding: const EdgeInsets.symmetric(
@@ -242,18 +242,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: _isSubmitting
                         ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Color(0xFFF3C279),
-                            ),
-                          )
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Color(0xFFF3C279),
+                      ),
+                    )
                         : const Text(
-                            'Masuk',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
+                      'Masuk',
+                      style: TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Row(
@@ -267,13 +267,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         onTap: _isSubmitting
                             ? null
                             : () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const RegisterScreen(),
-                                  ),
-                                );
-                              },
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const RegisterScreen(),
+                            ),
+                          );
+                        },
                         child: Text(
                           'Daftar di sini',
                           style: TextStyle(

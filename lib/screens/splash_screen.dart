@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
       context,
       PageRouteBuilder(
         pageBuilder: (_, _, _) =>
-            isLoggedIn ? const IntermediaryScreen() : const LoginScreen(),
+        isLoggedIn ? const IntermediaryScreen() : const LoginScreen(),
         transitionsBuilder: (_, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
         transitionDuration: const Duration(milliseconds: 600),
@@ -47,17 +47,18 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 80 * s,
-              height: 80 * s,
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Icon(
-                Icons.auto_awesome,
-                color: AppColors.accent,
-                size: 40 * s,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: SizedBox(
+                width: 80 * s,
+                height: 80 * s,
+                child: Transform.scale(
+                  scale: 1.08,
+                  child: Image.asset(
+                    'assets/icon/flashMindIcon.png',
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 24),
