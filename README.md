@@ -6,6 +6,7 @@ Aplikasi ini dibuat oleh
 - Achmad Caesar Ramadhan (241401011) - Ahmadmapple
 - Muhammad Aryadefa (241401050) - aryadefa1166
 - Jonaldy Bensharon Simamora (241401074) - JonaldyBensharon
+
 ---
 
 ## Daftar Isi
@@ -13,10 +14,11 @@ Aplikasi ini dibuat oleh
 1. [Tujuan](#tujuan)
 2. [Fitur Utama](#fitur-utama)
 3. [Teknologi](#teknologi)
-4. [Setup Aplikasi](#setup-aplikasi)
-5. [Perintah Menjalankan Aplikasi](#perintah-menjalankan-aplikasi)
-6. [Data Dummy](#data-dummy)
-7. [Skenario Simulasi](#skenario-simulasi)
+4. [Struktur Database & Firestore Rules](#struktur-database--firestore-rules)
+5. [Setup Aplikasi](#setup-aplikasi)
+6. [Perintah Menjalankan Aplikasi](#perintah-menjalankan-aplikasi)
+7. [Data Dummy & Penyimpanan](#data-dummy--penyimpanan)
+8. [Skenario Simulasi](#skenario-simulasi)
 
 ---
 
@@ -27,30 +29,36 @@ Tujuan utama dari aplikasi ini, yaitu
 - Membantu pengguna menilai pemahamannya terhadap suatu topik pembelajaran dengan adanya data hasil sesi belajar.
 - Memberikan rekomendasi belajar yang andal bagi pengguna berdasarkan performa pengguna selama melakukan pembelajaran.
 - Mendorong terbentuknya kebiasaan belajar yang konsisten bagi pengguna.
+- Mempercepat pembuatan kartu belajar secara otomatis dari dokumen materi (`.pdf` dan `.docx`) menggunakan bantuan AI (Firebase AI Logic).
 
 ---
 
 ## Fitur Utama
 
 Fitur utama dari aplikasi ini, yaitu
-- **Pengelolaan Set Flashcard**
-  
-  Pengguna dapat membuat suatu set flashcard yang terdiri atas beberapa flashcard. Selain itu, pengguna dapat mengedit atau menghapus flashcard dari satu set atau keseluruhan flashcard dalam satu set.
-  
+- **Autentikasi & Keamanan Pengguna**
+
+  Pengguna dapat mendaftar akun baru dengan verifikasi email, masuk ke akun, mengubah profil, mengatur ulang kata sandi, serta dilindungi oleh Firebase App Check.
+
+- **Pengelolaan Set dan Kartu Flashcard**
+
+  Pengguna dapat membuat suatu set flashcard yang terdiri atas beberapa flashcard secara manual. Selain itu, pengguna dapat mengedit atau menghapus flashcard dari satu set atau keseluruhan flashcard dalam satu set. Seluruh data tersimpan secara permanen di Cloud Firestore.
+
+- **Pembuatan Kartu dengan Bantuan AI**
+
+  Pengguna dapat mengunggah file `.pdf` atau `.docx` untuk menghasilkan kartu belajar secara otomatis, meninjau hasilnya, dan menyimpannya langsung ke dalam set.
+
 - **Kegiatan Belajar**
 
-  Pengguna dapat memulai suatu sesi belajar dengan memilih satu set yang hendak dipelajari. Kegiatan pembelajaran akan dilakukan sebagaimana penggunaan flashcard pada umumnya, yaitu penampilan pertanyaan di sisi depan kartu terlebih dahulu. Kemudian, pengguna dapat membalik kartu untuk melihat jawaban di sisi belakang.
+  Pengguna dapat memulai suatu sesi belajar dengan memilih satu set yang hendak dipelajari. Kegiatan pembelajaran dilakukan dengan menampilkan pertanyaan di sisi depan kartu terlebih dahulu, kemudian membalik kartu untuk melihat jawaban di sisi belakang. Terdapat pilihan penilaian tingkat kesulitan, yaitu benar atau salah.
 
-  Terdapat pilihan yang diberikan untuk setiap penyelesaian flashcard untuk menilai tingkat kesulitannya, yaitu benar atau salah.
-  
 - **Statistik dan Riwayat Pembelajaran**
 
-  Aplikasi akan menyediakan data statistik yang disusun berdasarkan riwayat pembelajaran pengguna yang meliputi, set terakhir yang dipelajari, jumlah flashcard yang dipelajari, jumlah set yang dipelajari, jumlah benar dan salah, serta durasi pembelajaran.
+  Aplikasi menyediakan data statistik yang disusun berdasarkan riwayat pembelajaran pengguna yang meliputi set terakhir yang dipelajari, jumlah flashcard yang dipelajari, jumlah set yang dipelajari, jumlah benar dan salah, serta durasi pembelajaran.
 
-  
 - **Rekomendasi Belajar**
-  
-  Dengan menggunakan data statistik serta riwayat pembelajaran, aplikasi dapat menyusun rekomendasi set yang perlu dipelajari berdasarkan kriteria, seperti set mana yang sudah lama tidak dipelajari, set dengan persentase salah yang besar, set dengan durasi rata-rata penyelesaian yang relatif lama, dan kriteria lainnya.
+
+  Dengan menggunakan data statistik serta riwayat pembelajaran, aplikasi dapat menyusun rekomendasi set yang perlu dipelajari (termasuk penanganan sesi belajar yang terhenti agar tidak menumpuk).
 
 ---
 
@@ -58,10 +66,30 @@ Fitur utama dari aplikasi ini, yaitu
 
 1. Flutter dengan Dart SDK `^3.13.2`
 2. Dependensi utama:
-   - `provider` (^6.1.5+1)
-   - `shared_preferences` (^2.5.5)
-   - `cupertino_icons` (^1.0.8)
-   - `flutter_lints` (^6.0.0)
+   - `provider` (`^6.1.5+1`)
+   - `firebase_core` (`^5.1.0`)
+   - `firebase_auth` (`^7.0.1`)
+   - `cloud_firestore` (`^7.1.0`)
+   - `firebase_ai` (`^5.2.0`)
+   - `firebase_app_check` (`^0.5.2`)
+   - `file_picker` (`^13.4.1`)
+   - `archive` (`^4.7.1`)
+   - `shared_preferences` (`^2.5.5`)
+   - `cupertino_icons` (`^1.0.8`)
+   - `flutter_launcher_icons` (`^0.14.4`)
+   - `flutter_lints` (`^6.0.0`)
+
+---
+
+## Struktur Database & Firestore Rules
+
+Data aplikasi tersimpan secara permanen di Cloud Firestore dengan struktur hierarki per pengguna:
+- `users/{userId}` — Profil pengguna
+- `users/{userId}/sets/{setId}` — Data set flashcard
+- `users/{userId}/sets/{setId}/cards/{cardId}` — Sub-koleksi kartu dalam set
+- `users/{userId}/study_sessions/{sessionId}` — Riwayat dan progres sesi belajar (`inProgress` & `completed`)
+
+Aturan keamanan (`firestore.rules`) membatasi akses baca dan tulis hanya kepada pemilik akun yang sedang masuk (`request.auth != null && request.auth.uid == userId`).
 
 ---
 
@@ -73,7 +101,6 @@ Fitur utama dari aplikasi ini, yaitu
 2. Target untuk melakukan pengujian, seperti
    - Emulator Android atau perangkat fisik dengan USB debugging aktif
    - Simulator iOS, khusus macOS dengan Xcode
-   - Browser atau desktop
 3. Code Editor, seperti VS Code atau Android Studio dengan plugin Flutter dan Dart.
 
 Periksa instalasi:
@@ -88,7 +115,7 @@ flutter doctor
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/Ahmadmapple/Flashmind.git
+git clone [https://github.com/Ahmadmapple/Flashmind.git](https://github.com/Ahmadmapple/Flashmind.git)
 
 # 2. Masuk ke direktori proyek
 cd Flashmind
@@ -96,6 +123,10 @@ cd Flashmind
 # 3. Unduh dependensi
 flutter pub get
 ```
+
+### Konfigurasi App Check untuk Pengembangan Lokal
+Saat menjalankan aplikasi di emulator atau perangkat baru, daftarkan *debug token* Firebase App Check yang muncul pada konsol *run* ke **Firebase Console > Security > App Check > Apps > Manage debug tokens**.
+
 ---
 
 ## Perintah Menjalankan Aplikasi
@@ -110,29 +141,24 @@ flutter run
 # Menjalankan di perangkat tertentu dengan id perangkat
 flutter run -d <device_id>
 
-# Menjalankan di browser
-flutter run -d chrome
+# Menjalankan analisis kode
+flutter analyze
 
-# Menjalankan di desktop (sesuai OS)
-flutter run -d windows
-flutter run -d macos
-flutter run -d linux
+# Menjalankan unit test
+flutter test
 ```
 
 > Saat aplikasi berjalan, tombol `r` dapat ditekan di terminal untuk hot reload dan `R` untuk hot restart.
 
 ---
 
-## Data Dummy
+## Data Dummy & Penyimpanan
 
-Data dummy dibuat otomatis saat aplikasi dijalankan melalui fungsi `_initDummyData` pada `lib/repositories/flash_mind_repository.dart`.
+Data set, kartu, dan sesi belajar saat ini tersimpan secara permanen melalui **Cloud Firestore** per akun pengguna yang sedang login.
 
-Data set, kartu, dan sesi belajar yang dibuat pengguna akan disimpan secara sementara selama aplikasi sedang berjalan. Setelah aplikasi ditutup atau di-*hot restart*, data kembali ke data dummy awal. Hanya data akun, termasuk nama, email, dan kata sandi yang bertahan karena disimpan di `SharedPreferences`.
-
-Data dummy pada aplikasi ini, yaitu
+*(Catatan: Bagian di bawah ini merujuk pada struktur data awal/referensi set materi yang digunakan dalam simulasi aplikasi)*
 
 ### 5 Set Flashcard yang masing-masingnya berisikan 5 kartu
-
 
 | ID | Nama | Deskripsi | Waktu Dibuat |
 |---|---|---|---|
@@ -197,7 +223,7 @@ Data dummy pada aplikasi ini, yaitu
 
 </details>
 
-### 8 Riwayat Sesi Belajar (semua berstatus selesai)
+### 8 Riwayat Sesi Belajar
 
 | ID | Set | Waktu mulai | Durasi | Benar/Total | Akurasi |
 |---|---|---|---|---|---|
@@ -219,10 +245,6 @@ Data dummy pada aplikasi ini, yaitu
 | Set aktif | 5 |
 | Skor terakhir per set | Biologi Sel 100%, Bahasa Jepang 80%, Kimia Organik 60%, dan Matematika Dasar 100% |
 
-### Kartu dummy hasil "AI" yang diperoleh dari fitur Upload PDF
-
-Setiap kali fitur ini digunakan, aplikasi akan membuat **5 kartu yang sama** bertema Biologi Sel.
-
 ---
 
 ## Skenario Simulasi
@@ -241,7 +263,7 @@ Skenario pengujian berikut dapat dijalankan dalam menggunakan aplikasi.
 6. Masuk dengan email dan kata sandi yang benar.
 
    **Hasil:** masuk ke halaman utama (Beranda). Jika email atau sandi salah, muncul peringatan "Email atau kata sandi salah".
-   
+
 
 ### 2. Lupa Kata Sandi
 1. Di halaman Login, pilih lupa kata sandi.
@@ -254,86 +276,43 @@ Skenario pengujian berikut dapat dijalankan dalam menggunakan aplikasi.
 
 ### 3. Menjelajahi Beranda dan Rekomendasi
 1. Perhatikan sapaan sesuai jam (pagi/siang/sore/malam) dan nama depan pengguna.
-2. Kartu **Ulasan Terakhir** menampilkan set yang paling baru dipelajari. Untuk penggunaan awal, akan ditampilkan data dummy, yaitu **Biologi Sel** dengan sesi terakhir adalah 3 jam lalu.
+2. Kartu **Ulasan Terakhir** menampilkan set yang paling baru dipelajari.
 3. Perhatikan grafik aktivitas 7 hari terakhir dan ketuk salah satu batang untuk melihat detail hari itu.
 
 ### 4. Mencari dan Memfilter Set
 1. Buka laman **Berkas**.
-2. Akan muncul 5 set dummy.
-3. Ketik `Kimia` di kolom pencarian.
-
-   **Hasil:** hanya set Kimia Organik yang tampil. Ketika kata yang tidak menjadi bagian dari nama suatu set dimasukkan, akan tampil pesan "Tidak ada set yang cocok".
-5. Pilih filter **Sesi Terhenti**.
-
-   **Hasil:** "Tidak ada sesi belajar yang terhenti" karena belum ada sesi yang dihentikan.
+2. Ketik judul set di kolom pencarian.
+   **Hasil:** set yang sesuai akan tampil. Ketika kata yang tidak cocok dimasukkan, tampil pesan "Tidak ada set yang cocok".
+3. Pilih filter **Sesi Terhenti**.
 
 ### 5. Membuat Set dan Kartu
 1. Di tab Berkas, pilih **Tambah Set**.
-2. Isi judul kurang dari 3 karakter lalu simpan.
-
-   **Hasil:** validasi menolak. Judul dibatasi maksimal 40 karakter dan deskripsi maksimal 100 karakter.
-4. Isi judul valid, lalu simpan.
-
+2. Isi judul dan deskripsi valid, lalu simpan.
    **Hasil:** pengguna dibawa masuk ke detail set dengan pesan "Set berhasil dibuat."
-5. Tambahkan kartu dengan memasukkan pertanyaan dan jawaban dengan batasan minimal 1 karakter dan batasan maksimal 999 karakter.
-
-   **Hasil:** Jika input kurang dari 1 karakter, akan tampil teks peringatan batasan minimal. Jika input valid, tampil pesan "Kartu berhasil dibuat." dan jumlah kartu di set bertambah.
+3. Tambahkan kartu dengan memasukkan pertanyaan dan jawaban.
 
 ### 6. Mengubah dan Menghapus Set atau Kartu
-1. Di laman Berkas, pilih satu set. Dari layar **Detail Set**, pilih **Edit Set**, ubah judul atau deskripsi dengan batasan yang valid.
+1. Di laman Berkas, pilih satu set. Dari layar **Detail Set**, pilih **Edit Set**.
+2. Pilih satu kartu untuk masuk ke layar **Detail Kartu** lalu edit.
+3. Pilih **Hapus Set**. Setelah dikonfirmasi, set terhapus.
 
-   **Hasil:** "Set berhasil diperbarui."
-3. Di layar **Detail Set**, pilih satu kartu untuk masuk ke layar **Detail Kartu**. Lakukan pengeditan pada setiap sisi kartu dengan batasan yang valid.
-
-   **Hasil:** Isi kartu berhasil diperbarui.
-4. Pilih **Hapus Set**. Dialog konfirmasi menampilkan nama set.
-
-   **Hasil:** Setelah dikonfirmasi oleh pengguna, "Set berhasil dihapus." Sesi belajar milik set itu ikut terhapus.
-
-### 7. Simulasi Membuat Kartu dari File PDF 
+### 7. Simulasi Membuat Kartu dari File PDF / DOCX (Fitur AI)
 1. Buka suatu set untuk masuk ke layar Detail Set.
-2. Pilih **Upload PDF**, lalu **Pilih File PDF**.
-3. Sistem akan secara otomatis membuat sekumpulan kartu dan membawa pengguna ke layar **Tinjau Kartu AI**.
-4. Pada layar **Tinjau Kartu AI**, pilih kartu yang ingin disimpan.
-
-   **Hasil:** jika tidak ada yang dipilih, muncul "Pilih minimal satu kartu untuk disimpan."
-   
-6. Simpan.
-
-   **Hasil:** Satu atau sekumpulan kartu disimpan dan pengguna dibawa kembali ke detail set.
+2. Pilih **Tambah Kartu > Gunakan Bantuan AI**, lalu pilih file PDF atau DOCX.
+3. Sistem memproses dokumen dan membawa pengguna ke layar **Tinjau Kartu AI**.
+4. Pilih kartu yang ingin disimpan, lalu simpan agar masuk ke dalam set.
 
 ### 8. Sesi Belajar Hingga Selesai
 1. Buka satu set, lalu pilih **Mulai Belajar**.
-2. Halaman awal sesi menampilkan riwayat dan rekor set.
-3. Tekan **Mulai** untuk memulai suatu sesi belajar.
-4. Baca pertanyaan pada sisi depan, lalu **ketuk kartu** untuk membalik dan melihat jawaban.
-5. Setelah melihat jawaban, pengguna dapat memilih **Benar** atau **Salah** untuk setiap kartu. 
-6. Setelah kartu terakhir dinilai:
-
-   **Hasil:** layar ringkasan menampilkan durasi pengerjaan dan persentase jawaban benar, beserta rekor belajar.
+2. Baca pertanyaan pada sisi depan, lalu ketuk kartu untuk membalik dan melihat jawaban.
+3. Pilih **Benar** atau **Salah** untuk setiap kartu sampai sesi selesai dan ringkasan muncul.
 
 ### 9. Menghentikan dan Melanjutkan Sesi
-1. Mulai sesi pada satu set.
-2. Keluar dari sesi belajar yang masih berlangsung dengan menekan tombol kembali.
-
-   **Hasil:** sesi berstatus terhenti.
-4. Buka laman **Berkas**, lalu pilih filter **Sesi Terhenti**.
-
-   **Hasil:** sesi yang berstatus terhenti sebelumnya akan tampil pada layar.
-5. Masuk ke set tersebut. Tombol **Mulai Belajar** berubah menjadi **Lanjut Belajar**.
-6. Tombol **Lanjut Belajar** akan membawa pengguna ke sesi terhenti sebelumnya, tepat pada bagian yang ditinggalkan.
+1. Mulai sesi pada suatu set, lalu keluar sebelum selesai dengan menekan tombol kembali.
+2. Sesi berstatus terhenti. Buka laman **Berkas** > filter **Sesi Terhenti** atau gunakan tombol **Lanjut Belajar** di Beranda.
 
 ### 10. Memeriksa Statistik
-1. Buka laman **Statistik**.
-2. Sebelum menjalankan sesi baru, akan ada data dummy, yaitu tingkat hafalan ± **78%**, **40** kartu, **5** set aktif.
-3. Setelah menyelesaikan sesi pada skenario 8 dan 9, angka bertambah dengan bagian *Sesi Terbaru* menampilkan sesi terakhir, *Riwayat Belajar* menampilkan skor terakhir per set, dan waktu terakhir merujuk ke waktu sesi yang baru dipelajari.
+1. Buka laman **Statistik** untuk melihat ringkasan performa, grafik, dan riwayat belajar per set.
 
 ### 11. Edit Profil dan Keluar
-1. Dari Beranda, ketuk avatar pengguna untuk membuka halaman profil.
-2. Ubah nama melalui menu edit profil.
-
-   **Hasil:** Jika input kurang dari 2 karakter, muncul pesan peringatan. Jika input pengguna terdiri dari 2 karakter atau lebih, tampil "Profil berhasil diperbarui." dan nama pengguna baru akan disimpan.
-
-3. Pilih **Keluar** sehingga pengguna dibawah kembali ke laman Login. Data pengguna akan tersimpan selama aplikasi tidak dimatikan. Namun, ketika masuk setelah aplikasi dijalankan kembali, data set dan sesi kembali ke data dummy awal karena disimpan di memori sementara.
-
----
+1. Dari Beranda, ketuk avatar pengguna untuk membuka halaman profil, ubah nama, atau pilih **Keluar**.
