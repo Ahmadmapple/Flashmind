@@ -72,7 +72,7 @@ class GeminiCardGenerator extends AiCardGenerator {
       raw = response.text;
     } on TimeoutException {
       throw const AiCardGenerationException(
-        'Gemini belum memberikan respons setelah 4 menit. Periksa AI Monitoring '
+        'Gemini belum memberikan respons setelah 5 menit. Periksa AI Monitoring '
         'terlebih dahulu. Jangan langsung mengirim permintaan baru karena request '
         'sebelumnya mungkin masih diproses di server.',
         retryable: false,
