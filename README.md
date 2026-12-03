@@ -150,6 +150,8 @@ flutter test
 
 > Saat aplikasi berjalan, tombol `r` dapat ditekan di terminal untuk hot reload dan `R` untuk hot restart.
 
+---
+
 ## Skenario Simulasi
 
 Skenario pengujian berikut dapat dijalankan dalam menggunakan aplikasi.
