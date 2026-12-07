@@ -47,3 +47,38 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase configuration
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Android signing credentials
+android/key.properties
+android/app/*.jks
+android/app/*.keystore
+
+# Service account credentials
+serviceAccountKey.json
+*service-account*.json
+
+# Temporary Base64 files
+keystore-base64.txt
+google-services-base64.txt
+
+# Flutter generated files
+.flutter-plugins
+build/
+
+# Firebase configuration
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+
+# Android release signing
+/android/key.properties
+/android/app/*.jks
+/android/app/*.keystore
