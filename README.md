@@ -17,8 +17,8 @@ Aplikasi ini dibuat oleh
 4. [Struktur Database & Firestore Rules](#struktur-database--firestore-rules)
 5. [Setup Aplikasi](#setup-aplikasi)
 6. [Perintah Menjalankan Aplikasi](#perintah-menjalankan-aplikasi)
-7. [Data Dummy & Penyimpanan](#data-dummy--penyimpanan)
-8. [Skenario Simulasi](#skenario-simulasi)
+7. [Skenario Simulasi](#skenario-simulasi)
+8. [Tampilan Layar](#tampilan-layar)
 
 ---
 
@@ -221,3 +221,104 @@ Skenario pengujian berikut dapat dijalankan dalam menggunakan aplikasi.
 
 ### 11. Edit Profil dan Keluar
 1. Dari Beranda, ketuk avatar pengguna untuk membuka halaman profil, ubah nama, atau pilih **Keluar**.
+
+---
+
+## Tampilan Layar
+
+1. Splash Screen
+
+   <img width="672" height="1356" alt="Splash Screen" src="https://github.com/user-attachments/assets/f223d740-c51d-4b62-8c36-d426c3f38d60" />
+
+
+2. Layar Login
+
+   <img width="672" height="1356" alt="Login" src="https://github.com/user-attachments/assets/f9bd7f9f-8b9b-4dbd-b06e-a76dc778a6a7" />
+
+
+3. Layar Pendaftaran Akun
+
+   <img width="720" height="1640" alt="Pendaftaran Akun" src="https://github.com/user-attachments/assets/4996f8fe-5dd6-4772-b947-cbaba2ec9045" />
+
+
+4. Layar Beranda
+
+   <img width="720" height="1640" alt="Beranda" src="https://github.com/user-attachments/assets/095bdb01-fb45-4560-980c-fdef91a7c092" />
+
+
+5. Layar Beranda Bagian Ulas Kembali
+
+   <img width="672" height="1127" alt="Beranda Bagian Ulas Kembali" src="https://github.com/user-attachments/assets/a7026601-1a3d-4dda-8fee-a384a2b71f18" />
+
+
+6. Layar Statistik
+
+   <img width="672" height="1432" alt="Statistik" src="https://github.com/user-attachments/assets/d46a5fbf-680e-47b1-baf9-a357aa5b2b84" />
+
+
+7. Layar Statistik Bagian Wawasan Belajar
+
+   <img width="672" height="1440" alt="Statistik Bagian Wawasan Belajar" src="https://github.com/user-attachments/assets/65ece299-f411-4503-a113-97fd4047a6c6" />
+
+
+8. Layar Statistik Bagian Riwayat Belajar
+
+    <img width="672" height="1154" alt="Statistik Bagian Riwayat Belajar" src="https://github.com/user-attachments/assets/6d497b46-2361-406f-90db-82670a01058b" />
+
+
+9. Layar Berkas
+
+    <img width="720" height="1640" alt="Berkas" src="https://github.com/user-attachments/assets/9707423f-5536-4c3b-8af1-56236c08441f" />
+
+
+10. Layar Tambah Set
+
+    <img width="720" height="1640" alt="Tambah Set" src="https://github.com/user-attachments/assets/be235924-4a38-4302-b1fa-28205f7dc6b1" />
+
+
+11. Layar Detail Set
+
+    <img width="720" height="1640" alt="Detail Set" src="https://github.com/user-attachments/assets/167ba1c2-d913-4a01-bead-87f386e3de0d" />
+
+
+12. Layar Edit Set
+
+    <img width="720" height="1640" alt="Edit Set" src="https://github.com/user-attachments/assets/1833d7de-4291-4f13-9066-b484351c75d2" />
+
+
+13. Layar Detail Kartu
+
+    <img width="720" height="1640" alt="Detail Kartu" src="https://github.com/user-attachments/assets/6f41f897-77f4-4fb1-b2ba-63b74ceac6fa" />
+
+
+14. Layar Edit Kartu
+
+    <img width="672" height="1438" alt="Edit Kartu" src="https://github.com/user-attachments/assets/3844c77a-4940-465b-ae81-e0873342637d" />
+
+
+15. Layar Mulai Sesi Belajar
+
+    <img width="672" height="1436" alt="Mulai Sesi Belajar" src="https://github.com/user-attachments/assets/64d48aca-865e-4d81-a27d-1eee9f128c14" />
+
+
+16. Layar Pelaksanaan Sesi Belajar - Penampilan Sisi Depan
+
+    <img width="672" height="1438" alt="Penampilan Sisi Depan Kartu" src="https://github.com/user-attachments/assets/b8ae41f9-6fc7-4d63-9bb1-8280b78ca335" />
+
+
+17. Layar Pelaksanaan Sesi Belajar - Penampilan Sisi Belakang
+
+    <img width="672" height="1438" alt="Penampilan Sisi Belakang Kartu" src="https://github.com/user-attachments/assets/4b32e62a-5157-497d-a956-370f8b1c2dbc" />
+
+
+18. Layar Lanjutkan Sesi Belajar
+
+    <img width="672" height="1440" alt="Lanjutkan Sesi Belajar" src="https://github.com/user-attachments/assets/ca22c960-d146-467b-bb17-a1097d34cf95" />
+
+19. Layar Hasil Sesi Belajar
+
+    <img width="672" height="1434" alt="Hasil Sesi Belajar" src="https://github.com/user-attachments/assets/5bec5de2-7f16-480c-a30e-05c1c29d4d16" />
+
+    <img width="672" height="1434" alt="Hasil Sesi Belajar" src="https://github.com/user-attachments/assets/db88918c-9597-4ab0-b639-9436c3f6cecc" />
+
+    
